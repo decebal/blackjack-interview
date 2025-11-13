@@ -23,7 +23,8 @@
 		"precommit": "bun run lint:fix && bun run format && bun run typecheck",
 		"playwright:install": "playwright install chromium",
 		"submit": "bun run scripts/submit.ts",
-		"setup:interview": "bun run bin/cli.ts"
+		"setup:interview": "bun run bin/cli.ts",
+		"test:cli": "./scripts/test-cli-simulation.sh"
 	},
 	"dependencies": {
 		"next": "^16.0.2",

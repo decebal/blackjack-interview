@@ -295,29 +295,39 @@ Good luck! 🎰
 		}
 	}
 
-	// Setup submission workflow
-	if (setupSubmission) {
-		log("\n🔧 Setting up submission workflow...", COLORS.blue);
+	// Cleanup package.json
+	log("\n🔧 Cleaning up package.json...", COLORS.blue);
 
-		try {
-			// Create submission script in package.json
-			const packageJsonPath = resolve(tempDir, "package.json");
-			const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
+	try {
+		const packageJsonPath = resolve(tempDir, "package.json");
+		const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
 
-			packageJson.scripts = packageJson.scripts || {};
-			packageJson.scripts.submit = "bun run scripts/submit.ts";
+		// Remove bin field since we don't copy the bin directory
+		delete packageJson.bin;
 
-			// Write back
-			writeFileSync(
-				packageJsonPath,
-				JSON.stringify(packageJson, null, 2),
-				"utf-8",
-			);
-
-			log("✅ Submission workflow configured", COLORS.green);
-		} catch (error) {
-			log("⚠️  Could not configure submission workflow", COLORS.yellow);
+		// Remove scripts that depend on excluded directories
+		if (packageJson.scripts) {
+			delete packageJson.scripts["setup:interview"];
 		}
+
+		// Optionally add submission workflow
+		if (setupSubmission) {
+			packageJson.scripts = packageJson.scripts || {};
+			// Note: This assumes scripts/ will be added separately or candidates will implement it
+			packageJson.scripts.submit =
+				"echo 'TODO: Implement submission script' && exit 1";
+		}
+
+		// Write back
+		writeFileSync(
+			packageJsonPath,
+			JSON.stringify(packageJson, null, 2),
+			"utf-8",
+		);
+
+		log("✅ package.json cleaned up", COLORS.green);
+	} catch (error) {
+		log("⚠️  Could not cleanup package.json", COLORS.yellow);
 	}
 
 	// Final instructions

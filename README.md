@@ -369,7 +369,15 @@ bunx create-interview-copy john-doe
 bunx create-interview-copy jane-smith --org mycompany
 ```
 
-**Full guide:** [INTERVIEW_GUIDE.md](./docs/INTERVIEW_GUIDE.md)
+**Testing CLI locally (no GitHub needed):**
+```bash
+bun run test:cli
+```
+
+**Documentation:**
+- **Interview Guide:** [INTERVIEW_GUIDE.md](./docs/INTERVIEW_GUIDE.md)
+- **CLI Tool Guide:** [CLI_TOOL_GUIDE.md](./docs/CLI_TOOL_GUIDE.md)
+- **Testing & Contributing:** [TESTING_AND_CONTRIBUTIONS.md](./docs/TESTING_AND_CONTRIBUTIONS.md)
 
 ---
 

@@ -422,14 +422,119 @@ done
 - **Candidate README:** [README.md](./README.md)
 - **Advanced Challenges:** [ADVANCED_CHALLENGES.md](./ADVANCED_CHALLENGES.md)
 
+## 🧪 Testing the CLI Locally
+
+### CLI Simulation Script
+
+**Before creating actual GitHub repositories**, test what the CLI would create using the simulation script:
+
+```bash
+# Test with default name
+bun run test:cli
+
+# Test with custom candidate name
+bun run test:cli john-doe
+
+# Or run directly
+./scripts/test-cli-simulation.sh john-doe
+```
+
+**What it does:**
+1. Copies all files with same exclusions as real CLI
+2. Modifies `package.json` (removes `bin`, `setup:interview`)
+3. Adds candidate info to README
+4. Creates in `/tmp/blackjack-interview-[name]/`
+
+**Does NOT do:**
+- ❌ Create GitHub repository
+- ❌ Require GitHub authentication
+- ❌ Add collaborators
+- ❌ Push to remote
+
+**Verify the simulation:**
+```bash
+# Go to test directory
+cd /tmp/blackjack-interview-john-doe
+
+# Install dependencies
+bun install
+
+# Run quality checks (should fail on unit tests - expected)
+bun run quality
+
+# Install Playwright
+bun run playwright:install
+
+# Run e2e tests (should pass 11/11)
+bun run test:e2e
+```
+
+### Expected Results
+
+**Quality check output:**
+```
+✅ TypeScript:  PASS (0 errors)
+✅ Linting:     PASS (0 errors)
+❌ Unit Tests:  FAIL (9 pass, 30 fail)
+⏭️  Build:      SKIPPED (tests fail first)
+```
+
+**E2E tests output:**
+```
+✅ E2E Tests: 11 passed (11/11)
+```
+
+This confirms the created repository has the **same quality state** as the source template.
+
+### Why Test Locally?
+
+1. **No GitHub API limits** - Test as many times as you want
+2. **Faster iteration** - No network delays
+3. **Safe changes** - No accidental repository creation
+4. **Verify exclusions** - Check what files are copied
+5. **Test modifications** - Before changing the real CLI
+
+### When to Use Real CLI vs Simulation
+
+**Use simulation when:**
+- Testing CLI code changes
+- Verifying file exclusions
+- Checking package.json cleanup
+- Local development/debugging
+- Testing before creating actual repos
+
+**Use real CLI when:**
+- Creating actual candidate repositories
+- Testing GitHub integration
+- Verifying collaborator addition
+- End-to-end workflow testing
+
 ## 🤝 Contributing
 
 To improve the CLI tool:
 
 1. Edit `bin/cli.ts`
-2. Test with: `bun run bin/cli.ts test-candidate`
-3. Verify all features work
-4. Update this documentation
+2. Test locally: `bun run test:cli test-candidate`
+3. Verify test copy works:
+   ```bash
+   cd /tmp/blackjack-interview-test-candidate
+   bun install && bun run quality && bun run test:e2e
+   ```
+4. **If changing exclusions**, update both:
+   - `bin/cli.ts` (lines 167-181)
+   - `scripts/test-cli-simulation.sh` (lines 49-60)
+5. Test TypeScript: `bun run typecheck`
+6. Update this documentation
+7. Commit changes
+
+**Testing checklist:**
+- [ ] TypeScript compiles without errors
+- [ ] CLI simulation creates valid repository
+- [ ] Test copy installs dependencies
+- [ ] Test copy passes e2e tests (11/11)
+- [ ] Test copy fails unit tests (30/39) - expected
+- [ ] Exclusion patterns match in CLI and simulation
+- [ ] package.json cleanup works correctly
 
 ## ⚡ Performance Notes
 
