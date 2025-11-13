@@ -1,0 +1,3 @@
+# Test configuration
+# Unit tests (*.test.ts) are in lib/ and app/ directories
+# E2E tests (*.spec.ts in e2e/) run separately via Playwright

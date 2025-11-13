@@ -1,0 +1,47 @@
+{
+	"name": "blackjack-interview",
+	"version": "1.0.0",
+	"private": true,
+	"bin": {
+		"create-interview-copy": "./bin/cli.ts"
+	},
+	"scripts": {
+		"dev": "next dev --turbopack",
+		"build": "next build",
+		"start": "next start",
+		"test": "bun test ./lib ./app",
+		"test:watch": "bun test --watch",
+		"test:e2e": "playwright test",
+		"test:e2e:ui": "playwright test --ui",
+		"test:e2e:headed": "playwright test --headed",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"typecheck": "tsc --noEmit",
+		"quality": "bun run typecheck && bun run lint && bun run test && bun run build",
+		"ci": "bun run quality && bun run test:e2e",
+		"precommit": "bun run lint:fix && bun run format && bun run typecheck",
+		"playwright:install": "playwright install chromium",
+		"submit": "bun run scripts/submit.ts",
+		"setup:interview": "bun run bin/cli.ts"
+	},
+	"dependencies": {
+		"next": "^16.0.2",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"zod": "^4.1.12"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.5",
+		"@playwright/test": "^1.56.1",
+		"@tailwindcss/postcss": "^4.1.17",
+		"@types/bun": "latest",
+		"@types/react": "^19.2.4",
+		"@types/react-dom": "^19.2.3",
+		"autoprefixer": "^10.4.22",
+		"playwright": "^1.56.1",
+		"postcss": "^8.5.6",
+		"tailwindcss": "^4.1.17",
+		"typescript": "^5.9.3"
+	}
+}
